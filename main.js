@@ -1,9 +1,11 @@
 import addNewChart from './server/addNewChart.js'
 import { saveChanges } from './server/saveChanges.js'
 import { addFirstTable, getLastTableNumberTitle } from "./server/addFirstTable.js"
+import { initIndexAndPageNumbers } from "./server/indexPage.js"
 
 const openFormButton = document.getElementById('openForm')
 const addPageButton = document.getElementById('addPage')
+const savePdfButton = document.getElementById('savePdf')
 const chartOptions = document.getElementById('chart-options')
 
 const closeTableOptions = document.getElementById('close-table-options')
@@ -212,6 +214,10 @@ function getNumberOfColumnsFromHeaders() {
 openFormButton.addEventListener('click', () => {
   floatingForm.classList.remove('hidden')
   loadAllTableHeaders();
+})
+
+savePdfButton.addEventListener('click', () => {
+  window.print()
 })
 
 closeFormButton.addEventListener('click', () => {
@@ -601,4 +607,5 @@ export function previewImage(event) {
 
 window.addEventListener('DOMContentLoaded', () => {
   saveChanges();
+  initIndexAndPageNumbers();
 });

@@ -25,6 +25,9 @@
   </head>
   <body>
     <div class="floatingButtons">
+      <button id="savePdf" title="Salvar como PDF">
+        <i class="material-icons">picture_as_pdf</i>
+      </button>
       <button id="openForm">
         <i class="material-icons">edit</i>
       </button>
@@ -64,6 +67,17 @@
     <section>
       <div class="home">
         <div class="backgroundSecondPage"></div>
+      </div>
+    </section>
+
+    <section class="container" id="indexPage">
+      <div class="a4">
+        <button onclick="document.getElementById('indexPage').style.display = 'none'" class="delete-button material-icons">delete</button>
+        <h1
+          class="title"
+          contenteditable="true"
+        >ÍNDICE</h1>
+        <ul id="indexList" class="index-list"></ul>
       </div>
     </section>
 

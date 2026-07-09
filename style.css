@@ -639,3 +639,63 @@ th:last-child {
   width: 18px;
   height: 18px;
 }
+
+.page-number {
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  font-size: 14px;
+  color: #1e2f30;
+  z-index: 5;
+}
+
+.index-list {
+  list-style: none;
+  margin: 0 40px;
+  padding: 0;
+}
+
+.index-item {
+  margin-bottom: 16px;
+}
+
+.index-link {
+  display: flex;
+  align-items: baseline;
+  text-decoration: none;
+  color: #1e2f30;
+  font-size: 18px;
+}
+
+.index-title {
+  flex: 0 1 auto;
+}
+
+.index-leader {
+  flex: 1 1 auto;
+  margin: 0 8px;
+  border-bottom: 2px dotted #1e2f30;
+  transform: translateY(-4px);
+}
+
+.index-page {
+  flex: 0 0 auto;
+  font-weight: bold;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  .floatingButtons,
+  #floatingForm,
+  #table-options,
+  #chart-options,
+  .delete-button,
+  .invisible-button,
+  .update-chart-button {
+    display: none !important;
+  }
+}

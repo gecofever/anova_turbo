@@ -1,6 +1,7 @@
 import { addNewPage } from "./addNewPage.js";
 import { addSecondTable } from "./addSecondTable.js";
 import { getTableHeaders } from "../main.js";
+import { registerTableEntry, nextTableAnchorId } from "./indexPage.js";
 
 let tableCounter = 1;
 let lastTableNumberTitle = '';
@@ -54,6 +55,14 @@ export async function addFirstTable(filteredData, options, subheader, tableTitle
 
   while (rowsProcessed < filteredData.length) {
     const newA4Page = addNewPage(tableNumberTitle, isSampleProfile);
+
+    // Registra a pesquisa no índice usando a primeira página desta tabela como âncora.
+    if (rowsProcessed === 0 && !isSampleProfile) {
+      const anchorId = nextTableAnchorId();
+      newA4Page.id = anchorId;
+      registerTableEntry(anchorId, tableNumberTitle);
+    }
+
     const newTable = document.createElement('table');
     newTable.className = 'table';
 
