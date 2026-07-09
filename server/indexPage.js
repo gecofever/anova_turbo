@@ -58,6 +58,36 @@ function stampPageNumbers(pages, numberOf) {
   });
 }
 
+function getWatermarkText() {
+  const el = document.getElementById('copyrightValue');
+  return el ? el.textContent.trim() : '';
+}
+
+function stampWatermark(pages) {
+  const text = getWatermarkText();
+
+  pages.forEach((el) => {
+    const excluded =
+      el.classList.contains('backgroundHome') ||
+      el.classList.contains('backgroundSecondPage') ||
+      el.classList.contains('lastPage');
+
+    let mark = el.querySelector(':scope > .watermark');
+
+    if (excluded || !text) {
+      if (mark) mark.remove();
+      return;
+    }
+
+    if (!mark) {
+      mark = document.createElement('div');
+      mark.className = 'watermark';
+      el.appendChild(mark);
+    }
+    mark.textContent = text;
+  });
+}
+
 // (Re)constroi a lista do índice a partir das pesquisas registradas.
 function buildIndexList(numberOf) {
   const list = document.getElementById('indexList');
@@ -115,6 +145,7 @@ function rebuild() {
     pages.forEach((el, i) => numberOf.set(el, i + 1));
 
     stampPageNumbers(pages, numberOf);
+    stampWatermark(pages);
     buildIndexList(numberOf);
   } finally {
     if (observer) {

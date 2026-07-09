@@ -352,11 +352,19 @@ ul li {
 }
 
 .copyright {
-  position: fixed;
+  display: none;
+}
+
+.watermark {
+  position: absolute;
   top: 8px;
+  left: 0;
   width: 100%;
   text-align: center;
   color: rgba(255, 0, 0, 0.5);
+  font-size: 14px;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .a4 .title,
